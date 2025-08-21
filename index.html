@@ -23,7 +23,23 @@
   </head>
   <body>
     <script>
+      let colors = [
+        "red",
+        "green",
+        "blue",
+        "orange",
+        "pink",
+        "cyan",
+        "gray",
+        "black",
+        "purple",
+        "brown",
+      ];
+      let num = 0;
       window.addEventListener("click", (e) => {
+        if (num > colors.length - 1) {
+          num = 0;
+        }
         let body = document.querySelector("body");
         let circle = document.createElement("div");
         body.appendChild(circle);
@@ -31,6 +47,8 @@
         let y = e.clientY;
         circle.style.left = `${x}px`;
         circle.style.top = `${y}px`;
+        circle.style.backgroundColor = colors[num];
+        num++;
       });
     </script>
   </body>
