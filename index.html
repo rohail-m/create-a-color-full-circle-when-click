@@ -37,9 +37,8 @@
       ];
       let num = 0;
       window.addEventListener("click", (e) => {
-        if (num > colors.length - 1) {
-          num = 0;
-        }
+        let num = Math.random() * colors.length;
+        let randomNumber = Math.floor(num);
         let body = document.querySelector("body");
         let circle = document.createElement("div");
         body.appendChild(circle);
@@ -47,8 +46,7 @@
         let y = e.clientY;
         circle.style.left = `${x}px`;
         circle.style.top = `${y}px`;
-        circle.style.backgroundColor = colors[num];
-        num++;
+        circle.style.backgroundColor = colors[randomNumber];
       });
     </script>
   </body>
